@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "total_cases": 12,
+    "retrieval_hit_rate_at_5_pct": 100.0,
+    "mrr_at_5": 1.0,
+    "expected_term_match_pct": 100.0,
+    "citation_in_context_pct": 100.0,
+    "citation_page_supported_pct": 100.0,
+    "total_citations_checked": 25,
+    "abstention_rate_pct": 100.0,
+    "avg_latency_s": 8.28
+  },
+  "cases": [
+    {
+      "id": "pmk_amount",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 25.16,
+      "citations_total": 3,
+      "citations_in_retrieved": 3,
+      "citations_page_supported": 3,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "pmk_family_def",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 3.02,
+      "citations_total": 2,
+      "citations_in_retrieved": 2,
+      "citations_page_supported": 2,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "pmk_aadhaar",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 8.34,
+      "citations_total": 4,
+      "citations_in_retrieved": 4,
+      "citations_page_supported": 4,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "pmk_exclusion",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 8.21,
+      "citations_total": 7,
+      "citations_in_retrieved": 7,
+      "citations_page_supported": 7,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "pmk_installment_gap",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 7.93,
+      "citations_total": 3,
+      "citations_in_retrieved": 3,
+      "citations_page_supported": 3,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "ab_70_cover",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 12.63,
+      "citations_total": 4,
+      "citations_in_retrieved": 4,
+      "citations_page_supported": 4,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "ab_70_income",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 3.54,
+      "citations_total": 0,
+      "citations_in_retrieved": 0,
+      "citations_page_supported": 0,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "ab_70_existing_family",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 3.37,
+      "citations_total": 0,
+      "citations_in_retrieved": 0,
+      "citations_page_supported": 0,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "ab_70_ekyc",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 3.68,
+      "citations_total": 2,
+      "citations_in_retrieved": 2,
+      "citations_page_supported": 2,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "ab_70_other_scheme",
+      "type": "answerable",
+      "mode": "ANSWER",
+      "latency_s": 12.03,
+      "citations_total": 0,
+      "citations_in_retrieved": 0,
+      "citations_page_supported": 0,
+      "retrieval_hit": true,
+      "first_hit_rank": 1,
+      "expected_term_found": true
+    },
+    {
+      "id": "oos_passport",
+      "type": "unanswerable",
+      "mode": "ANSWER",
+      "latency_s": 9.01,
+      "citations_total": 0,
+      "citations_in_retrieved": 0,
+      "citations_page_supported": 0,
+      "abstained": true
+    },
+    {
+      "id": "oos_driving_license",
+      "type": "unanswerable",
+      "mode": "ANSWER",
+      "latency_s": 2.45,
+      "citations_total": 0,
+      "citations_in_retrieved": 0,
+      "citations_page_supported": 0,
+      "abstained": true
+    }
+  ]
+}
