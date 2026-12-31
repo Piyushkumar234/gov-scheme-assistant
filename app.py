@@ -1,6 +1,13 @@
 import streamlit as st
 from graph import MODEL_NAME, run_query, transcribe_audio
-from ingest import PDF_DIR, get_collection, get_embedder, index_pdf
+from ingest import (
+    PDF_DIR,
+    delete_all_pdfs,
+    delete_pdf,
+    get_collection,
+    get_embedder,
+    index_pdf,
+)
 
 st.set_page_config(
     page_title="Gov Scheme Agentic RAG",
@@ -20,7 +27,7 @@ if "last_audio_id" not in st.session_state:
 with st.sidebar:
     st.subheader("Knowledge Base")
     uploaded_files = st.file_uploader(
-        "Sarkari yojana PDFs upload karein",
+        "PDF upload karein",
         type=["pdf"],
         accept_multiple_files=True,
     )
@@ -36,14 +43,26 @@ with st.sidebar:
                     save_path, embedder=embedder, collection=collection
                 )
         st.success(f"{total} chunks index ho gaye!")
+        st.rerun()
 
     pdf_files = sorted(p.name for p in PDF_DIR.glob("*.pdf"))
     st.metric("Indexed Chunks", get_collection().count())
     st.caption(f"Model: `{MODEL_NAME}` | Embeddings: `BAAI/bge-m3`")
+
     if pdf_files:
-        st.markdown("**Loaded PDFs:**")
+        st.markdown("**Loaded PDFs (jo chahein rakhein ya hatayein):**")
         for name in pdf_files:
-            st.markdown(f"- `{name}`")
+            col_name, col_del = st.columns([4, 1])
+            col_name.caption(f"📄 {name}")
+            if col_del.button("Delete", key=f"del_{name}"):
+                removed = delete_pdf(name)
+                st.toast(f"{name} hata di gayi ({removed} chunks removed)")
+                st.rerun()
+
+        if st.button("Clear All PDFs", use_container_width=True):
+            removed = delete_all_pdfs()
+            st.toast(f"Saari PDFs aur {removed} chunks hata diye gaye")
+            st.rerun()
 
     if st.button("Clear Chat", use_container_width=True):
         st.session_state.messages = []

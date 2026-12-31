@@ -72,10 +72,14 @@ class AgentState(TypedDict):
 def rewrite_query(state: AgentState) -> dict:
     hist_text = format_history(state.get("history", []))
     prompt = f"""
-Rewrite the user's latest message into one standalone search query for retrieving
-government scheme PDF sections (include scheme name, state, age, income, landholding,
-eligibility, documents, or benefits from conversation history if relevant).
-Return ONLY the search query.
+Rewrite the user's latest message into a short, neutral search query to search
+the uploaded PDF documents.
+Rules:
+- Fix typos or speech-to-text errors only when obvious from the message or history.
+- Do NOT add words like "government scheme" or "eligibility" unless the user mentioned them.
+- If the message is ambiguous (like "isme kya hai") and history does not specify which PDF,
+  keep the user's own nouns and keywords as-is.
+- Return ONLY the search query.
 
 Conversation history:
 {hist_text}
@@ -151,7 +155,7 @@ Rules:
 - In ASK mode, ask only 2-3 short, practical questions needed to check eligibility.
 - If the excerpts do not contain the answer at all, begin the response with: "Ye jankari uploaded PDF me nahi hai."
 - Before outputting, double-check that every number and citation matches the excerpts verbatim.
-
+- If the user says "isme" or asks an unclear question without naming which loaded PDF they mean, ask which PDF they want to check instead of guessing.
 Conversation history:
 {hist_text}
 

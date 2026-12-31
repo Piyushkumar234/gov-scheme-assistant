@@ -86,3 +86,27 @@ def index_all_pdfs() -> int:
 if __name__ == "__main__":
     total_chunks = index_all_pdfs()
     print(f"Total indexed chunks: {total_chunks}")
+
+def delete_pdf(pdf_name: str, collection=None) -> int:
+    collection = collection or get_collection()
+    existing = collection.get(where={"source": pdf_name}, include=[])
+    removed_chunks = len(existing.get("ids", []))
+    if removed_chunks > 0:
+        collection.delete(where={"source": pdf_name})
+
+    pdf_path = PDF_DIR / pdf_name
+    if pdf_path.exists():
+        pdf_path.unlink()
+    return removed_chunks
+
+def delete_all_pdfs(collection=None) -> int:
+    collection = collection or get_collection()
+    total_removed = 0
+    names = {p.name for p in PDF_DIR.glob("*.pdf")}
+    stored = collection.get(include=["metadatas"])
+    for meta in stored.get("metadatas") or []:
+        if meta and meta.get("source"):
+            names.add(meta["source"])
+    for name in names:
+        total_removed += delete_pdf(name, collection=collection)
+    return total_removed
