@@ -5,7 +5,7 @@ import pymupdf as fitz
 from sentence_transformers import SentenceTransformer
 
 PDF_DIR = Path("data/pdfs")
-DB_DIR = os.getenv("CHROMA_DIR", "chroma_db")
+DB_DIR = os.getenv("CHROMA_DIR", r"C:\gov_scheme_chroma_db")
 COLLECTION_NAME = "gov_schemes"
 EMBED_MODEL = "BAAI/bge-m3"
 
